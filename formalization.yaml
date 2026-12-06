@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 141: Consecutive Primes in Arithmetic Progression (3 <= k <= 10)"
+  description: >-
+    Erdos Problem 141 asks whether for every integer k >= 3 there exist k
+    consecutive prime numbers in arithmetic progression. Existence has been
+    verified computationally for 3 <= k <= 10, most notably via Manfred Toplic's
+    1998 discovery of a 93-digit 10-term consecutive prime arithmetic
+    progression with common difference 210 (Dubner et al., 2002; OEIS A033290).
+    This repository proves Erdos141.erdos_141.variants.first_cases from
+    google-deepmind/formal-conjectures in Lean 4 with Mathlib by certifying
+    primality of all 10 terms through a 388-node Lucas-Lehmer-Pratt order DAG
+    rooted at Nat.prime_two and compositeness of all 1,881 intermediate integers
+    through 1,872 explicit proper divisors (including 51 Pollard-Brent and 11
+    Montgomery ECM prime factors up to 62 bits) and 9 Fermat base-2 non-residue
+    witnesses, under default compiler options.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11N05", "11B25", "11Y11"]
+
+sources:
+  - title: "Ten consecutive primes in arithmetic progression"
+    authors:
+      - "Harvey Dubner"
+      - "Tony Forbes"
+      - "Nik Lygeros"
+      - "Michel Mizony"
+      - "Paul Zimmermann"
+    id: "https://doi.org/10.1090/S0025-5718-01-01374-6"
+    type: "paper"
+    location: "Mathematics of Computation 71 (2002), no. 239, 1323-1328"
+    relationship: "independently-proves"
+    note: >-
+      Reports Manfred Toplic's 1998 discovery of the 93-digit 10-term consecutive
+      prime arithmetic progression P10 + 210*i (0 <= i <= 9, OEIS A033290).
+      Erdos141/FirstCases.lean independently certifies primality of all 10 terms
+      in (ZMod p) units and compositeness of all 1,881 inter-term integers,
+      deducing existence for every 3 <= k <= 10 as a prefix of the k = 10
+      progression.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdos Problem 141"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/141"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Problem statement and summary of verified small cases 3 <= k <= 10 for
+      consecutive primes in arithmetic progression.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/ErdosProblems/141.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of Erdos141.Set.IsPrimeProgressionOfLength,
+      Erdos141.Set.IsAPAndPrimeProgressionOfLength, and the unproved target
+      statement Erdos141.erdos_141.variants.first_cases, together with
+      Set.IsAPOfLengthWith and Set.IsAPOfLength from
+      FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean.
+
+status:
+  scope: >-
+    Proved: Erdos141.erdos_141.variants.first_cases (for every integer k with
+    3 <= k <= 10, there exists a set s : Set N satisfying
+    s.IsAPAndPrimeProgressionOfLength k). Not formalized here: the open k = 11
+    instance (erdos_141.variants.eleven), the open general conjecture for all
+    k >= 3 (erdos_141), and the open infinitude conjectures
+    (erdos_141.variants.infinite_three and infinite_general_case).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent mined 51 Pollard-Brent and 11 Montgomery ECM prime
+        factors (31 to 62 bits) for CPAP-10 intermediate composites, constructed
+        a 388-node Lucas-Lehmer-Pratt primality DAG and radix-256 modular
+        exponentiation verifier in 19-element chunks under default Lean options,
+        and verified Solution against Challenge via lake comparator.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author asked the agent to prove solved statements in
+        google-deepmind/formal-conjectures and package them in the Palomar
+        layout. Target selection, factoring scripts, and Lean proofs are the
+        agent's.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced by an AI agent and mechanically checked by Lean,
+    NanoDa, and con-ron. The human author directed the work and is responsible
+    for this repository, without a line-by-line human mathematical review.
+
+fidelity:
+  divergences: >-
+    Identical verbatim to Set.IsAPOfLengthWith, Set.IsAPOfLength,
+    Erdos141.Set.IsPrimeProgressionOfLength,
+    Erdos141.Set.IsAPAndPrimeProgressionOfLength, and
+    Erdos141.erdos_141.variants.first_cases in
+    google-deepmind/formal-conjectures at commit
+    4cd9f908559b43f5c381bd90efdee87d94377ad2, importing Mathlib submodules
+    directly in Challenge.lean instead of FormalConjecturesUtil.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Definitions and theorem declarations in Challenge.lean were checked
+    character-for-character against google-deepmind/formal-conjectures commit
+    4cd9f908559b43f5c381bd90efdee87d94377ad2, including edge cases k = 3 and
+    k = 10, ENat.card injectivity for positive step d = 210, and consecutive
+    prime indexing via Nat.nth and Nat.count. No human line-by-line mathematical
+    review has been done.
+
+alignment:
+  namespace: "Erdos141"
+  statements:
+    - source: "Dubner et al. (2002) / Toplic (1998), as stated in formal-conjectures"
+      lean: "Erdos141.erdos_141.variants.first_cases"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Manfred Toplic and Harvey Dubner, Tony Forbes, Nik Lygeros, Michel
+  Mizony, and Paul Zimmermann; google-deepmind/formal-conjectures for the
+  statement; Thomas Bloom's erdosproblems.com; OEIS A033290.
